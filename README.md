@@ -16,7 +16,7 @@ The app builds and runs with no keys. To add keys later, copy `.env.example` to 
 
 ## Sign-in
 - With Supabase keys set: people sign in with a link sent to their email (no passwords).
-- Without them: a stand-in sign-in lets you type any email and go straight in, for building and testing. It is switched off on the live Vercel site.
+- Without them: a stand-in sign-in lets you type any email and go straight in, for building and testing. It only works on your own computer and is always off on Vercel.
 - Emails listed in `ADMIN_EMAILS` get the admin role and can open `/admin`. Everyone else is a member.
 
 ## Where things are

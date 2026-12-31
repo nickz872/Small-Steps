@@ -1,6 +1,6 @@
 // POST /api/auth/sign-in   body: { "email": "you@example.com" }
 // With Supabase: emails a sign-in link.
-// Without Supabase (stand-in): signs you in right away, for building and testing.
+// Without Supabase, on your own computer only (stand-in): signs you in right away, for building and testing.
 import { cookies } from "next/headers";
 import { authMode, config } from "@/lib/config";
 import { STANDIN_COOKIE } from "@/lib/auth/session";
@@ -20,7 +20,7 @@ export async function POST(request) {
 
   if (authMode() === "supabase") {
     const supabase = await supabaseServer();
-    const origin = new URL(request.url).origin;
+    const origin = config.siteUrl || new URL(request.url).origin;
     const { error } = await supabase.auth.signInWithOtp({
       email,
       options: { emailRedirectTo: `${origin}/auth/callback` },
@@ -31,8 +31,8 @@ export async function POST(request) {
     return Response.json({ ok: true, mode: "supabase", message: "Check your email for a sign-in link." });
   }
 
-  // Stand-in sign-in is never allowed on the live site.
-  if (config.isLiveSite) {
+  // Stand-in sign-in only works on your own computer, never on Vercel.
+  if (authMode() !== "standin") {
     return Response.json({ ok: false, error: "Sign-in isn't set up yet." }, { status: 503 });
   }
 

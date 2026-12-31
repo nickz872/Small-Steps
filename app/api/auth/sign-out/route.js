@@ -9,6 +9,7 @@ export async function POST() {
     const supabase = await supabaseServer();
     await supabase.auth.signOut();
   } else {
+    // Clear the stand-in cookie whatever the mode.
     const cookieStore = await cookies();
     cookieStore.delete(STANDIN_COOKIE);
   }
