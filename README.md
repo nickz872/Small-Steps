@@ -14,6 +14,11 @@ A free app that guides and motivates you toward goals you choose, at your own pa
 
 The app builds and runs with no keys. To add keys later, copy `.env.example` to `.env.local` and fill them in. Never commit `.env.local`.
 
+## Saving your plan
+- Signed-in people's goals, why and time are saved when they press Next or Show my steps.
+- With Supabase: run the SQL in `supabase/migrations/` once in the Supabase SQL editor. Each person can only see their own plan.
+- Without Supabase (your own computer): plans are kept in `.data/plans.json`, which is not committed.
+
 ## Sign-in
 - With Supabase keys set: people sign in with a link sent to their email (no passwords).
 - Without them: a stand-in sign-in lets you type any email and go straight in, for building and testing. It only works on your own computer and is always off on Vercel.
@@ -26,6 +31,11 @@ The app builds and runs with no keys. To add keys later, copy `.env.example` to 
 - `app/sign-in/`, `app/api/auth/`, `app/auth/callback/`: sign-in and sign-out
 - `lib/auth/`: who is signed in, and their role
 - `app/admin/page.js`: the admin page
+- `components/CardDeck.js`: holds your plan while you use the app and shows the cards
+- `lib/plan.js`: checks a plan (1 to 3 goals, your why, time per day)
+- `lib/data/`: where plans are saved (Supabase, or a stand-in file on your own computer)
+- `app/api/plan/route.js`: load and save your plan
+- `supabase/migrations/`: the database tables to create in Supabase
 - `lib/config.js`: settings read from the environment
 - `lib/choices.js`: preset goals, time and energy choices
 - `docs/MILESTONES.md`: the 10-milestone plan
