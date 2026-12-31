@@ -10,8 +10,8 @@ Rules for the whole build:
 - Credit: "Created by The team of WebHub Apps".
 
 ## Phase 1: bare skeleton
-1. **Pure skeleton:** every card as plain structure, a `/api/health` route, builds with zero keys. (This pull request.)
-2. **Accounts:** sign in with a magic link (Supabase), plus an admin role for the WebHub Apps team.
+1. **Pure skeleton:** every card as plain structure, a `/api/health` route, builds with zero keys. (Done.)
+2. **Accounts:** sign in with a magic link (Supabase), plus an admin role for the WebHub Apps team. A stand-in sign-in works until Supabase is set up. (This pull request.)
 3. **Data and goal input:** save goals, your why and time per day; the Goals, Why and Time cards work.
 4. **Daily steps engine:** today's energy and time size one step per goal; I did it, Another idea, Not today; the 911 safety check on guide messages.
 5. **Full loop with stand-ins:** the whole app works end to end, with a pretend guide in place of OpenAI.
