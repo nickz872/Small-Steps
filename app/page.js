@@ -1,5 +1,5 @@
 // The whole app on one page, card by card, in swipe order.
-// Milestone 1: plain structure only. Nothing is saved and buttons do nothing yet.
+// Milestone 2: sign-in added at the top. Cards are still plain structure.
 import GoalsCard from "@/components/cards/GoalsCard";
 import WhyCard from "@/components/cards/WhyCard";
 import TimeCard from "@/components/cards/TimeCard";
@@ -8,6 +8,7 @@ import GoalStepCard from "@/components/cards/GoalStepCard";
 import GuideCard from "@/components/cards/GuideCard";
 import ProgressCard from "@/components/cards/ProgressCard";
 import AboutCard from "@/components/cards/AboutCard";
+import AccountBar from "@/components/AccountBar";
 
 const CARD_LINKS = [
   ["goals", "Goals"],
@@ -20,11 +21,14 @@ const CARD_LINKS = [
   ["about", "About"],
 ];
 
+export const dynamic = "force-dynamic";
+
 export default function Home() {
   return (
     <main>
       <header>
         <h1>Small Steps</h1>
+        <AccountBar />
         <nav aria-label="Cards">
           <ol>
             {CARD_LINKS.map(([id, label]) => (
