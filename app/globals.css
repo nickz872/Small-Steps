@@ -1,0 +1,31 @@
+/* Bare skeleton styles: just enough to read the structure.
+   The WebHub Apps glass look and the swipe carousel come in Milestone 10. */
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  background: #f4f4f6;
+  color: #1c1c1e;
+}
+main { max-width: 640px; margin: 0 auto; padding: 16px; }
+nav ol { padding-left: 20px; }
+.card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin: 16px 0;
+}
+.tag { font-size: 12px; text-transform: uppercase; color: #666; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+input, textarea { width: 100%; box-sizing: border-box; padding: 8px; }
+.note { font-size: 13px; color: #666; }
+.call911 {
+  display: inline-block;
+  background: #d70015;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
