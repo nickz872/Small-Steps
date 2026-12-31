@@ -1,0 +1,16 @@
+{
+  "name": "small-steps",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Small steps toward goals you choose. Free for everyone. Created by The team of WebHub Apps.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
