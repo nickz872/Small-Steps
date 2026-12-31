@@ -9,7 +9,7 @@ export function GET() {
   return Response.json({
     status: "ok",
     app: config.appName,
-    milestone: 2,
+    milestone: 3,
     signIn: authMode(),
     openaiKeySet: config.hasOpenAIKey,
     time: new Date().toISOString(),

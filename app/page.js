@@ -1,21 +1,15 @@
 // The whole app on one page, card by card, in swipe order.
-// Milestone 2: sign-in added at the top. Cards are still plain structure.
-import GoalsCard from "@/components/cards/GoalsCard";
-import WhyCard from "@/components/cards/WhyCard";
-import TimeCard from "@/components/cards/TimeCard";
-import TodayCard from "@/components/cards/TodayCard";
-import GoalStepCard from "@/components/cards/GoalStepCard";
-import GuideCard from "@/components/cards/GuideCard";
-import ProgressCard from "@/components/cards/ProgressCard";
-import AboutCard from "@/components/cards/AboutCard";
+// Milestone 3: Goals, Why and Time are saved for signed-in people.
 import AccountBar from "@/components/AccountBar";
+import CardDeck from "@/components/CardDeck";
+import { currentUser } from "@/lib/auth/session";
 
 const CARD_LINKS = [
   ["goals", "Goals"],
   ["why", "Your why"],
   ["time", "Time"],
   ["today", "Today"],
-  ["goal-0", "Your goal"],
+  ["goal-0", "Your goals"],
   ["guide", "Guide"],
   ["progress", "Progress"],
   ["about", "About"],
@@ -23,7 +17,9 @@ const CARD_LINKS = [
 
 export const dynamic = "force-dynamic";
 
-export default function Home() {
+export default async function Home() {
+  const user = await currentUser();
+
   return (
     <main>
       <header>
@@ -38,14 +34,7 @@ export default function Home() {
         </nav>
       </header>
 
-      <GoalsCard />
-      <WhyCard />
-      <TimeCard />
-      <TodayCard />
-      <GoalStepCard />
-      <GuideCard />
-      <ProgressCard />
-      <AboutCard />
+      <CardDeck signedIn={Boolean(user)} />
     </main>
   );
 }
